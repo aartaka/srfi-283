@@ -79,6 +79,7 @@ SPDX-License-Identifier: MIT
         <ul>
           <li><a href="#spec--util--check-to-sexp">check->sexp proc ⟹ list | symbol | #f #</a></li>
           <li><a href="#spec--util--type-to-check">type->check type ⟹ procedure | #f #</a></li>
+          <li><a href="#spec--util--type-to-sexp">type->sexp type ⟹ list | symbol | #f #</a></li>
           <li><a href="#spec--util--symbol">Symbol Type Introspection</a></li>
         </ul>
       </li>
@@ -356,6 +357,19 @@ and allows peeking behind the implementation scaffolds for types.
 ;; =&gt; #f
 </pre>
 
+<div class=note>
+<p>
+Note that “S-expression” in <code>check-&gt;sexp</code> and <code>type-&gt;sexp</code> is deliberately not defined precisely.
+It can be any datum that an implementation deems proper to return to the caller of these.
+While it is recommended to return
+<a href="https://standards.scheme.org/r7rs-html5/index.html#eval">eval</a>-uatable s-expressions,
+it is clear that such evaluation will always be at best heuristical.
+So the only solid use-case for <code>check-&gt;sexp</code> return value is display and user communication,
+not full program analysis
+or <a href="https://srfi.schemers.org/srfi-279/srfi-279.html#spec--properties--procedure">procedure introspection</a>.
+</p>
+</div>
+
 <h4 id=spec--util--type-to-check>(srfi 283) type-&gt;check type ⟹ procedure | #f <a href="#spec--util--type-to-check">#</a></h4>
 
 <p>
@@ -366,8 +380,11 @@ and allows peeking behind the implementation scaffolds for types.
   Or <code>#f</code> in case this check cannot be inferred for some reason.
 </p>
 
+<h4 id=spec--util--type-to-sexp>(srfi 283) type-&gt;sexp type ⟹ list | symbol | #f <a href="#spec--util--type-to-sexp">#</a></h4>
+
 <p>
-  So, to get a human / machine readable representation of a type one may use something like:
+  This returns an s-expression representing the provided <var>type</var>.
+  <code>type-&gt;sexp</code> can be defined as using the two utils above:
 </p>
 
 <pre>
@@ -385,6 +402,12 @@ and allows peeking behind the implementation scaffolds for types.
              [sexp (check-&gt;sexp check)])
     sexp))
 </pre>
+
+<p>
+  However, defining it as independent procedure might be useful for cases
+  where converting a type to a check might lose some important information or fail outright.
+  Thus the specification of it as a separate procedure.
+</p>
 
 <h4 id=spec--util--symbol>Symbol Type Introspection</h4>
 

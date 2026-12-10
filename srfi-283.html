@@ -175,6 +175,7 @@ and allows peeking behind the implementation scaffolds for types.
 
 &lt;returns&gt; :
    #f                          ;; The number and format of return values is unknown
+   &lt;check&gt;                     ;; A single check that a list of all return values must satisfy
    | (&lt;check&gt; ...)             ;; Exact number of return values conforming to provided checks
 
 &lt;check&gt; :
@@ -196,6 +197,8 @@ and allows peeking behind the implementation scaffolds for types.
         are conveniently ignored by this SRFI, unless it’s <a href="#spec--type--procedure">procedure-types-of</a>.
     </ul>
   <li> Every argument, including rest argument, can have a check procedure attached, or it might not have, thus <code>#f</code> as “any value” placeholder.
+  <li> Rest argument check needs to accept the rest argument as a list of values, and not as individual values, for flexibility and type-heterogeneous signatures.
+  <li> Not all procedures return a consistent number of values at all times, which mandates a single procedure shape for a return check.
 </ul>
 
 <pre>
@@ -207,7 +210,7 @@ and allows peeking behind the implementation scaffolds for types.
 (procedure-checks-of <a href="https://standards.scheme.org/r7rs-html5/index.html#procedure?">procedure?</a>)
 ;; =&gt; ([(#f) (<a href="https://standards.scheme.org/r7rs-html5/index.html#boolean?">#&lt;procedure boolean?&gt;</a>)])
 (procedure-checks-of <a href="https://standards.scheme.org/r7rs-html5/index.html#map">map</a>)
-;; =&gt; ([(#&lt;procedure procedure?&gt; <a href="https://standards.scheme.org/r7rs-html5/index.html#list?">#&lt;procedure list?&gt;</a> . #&lt;procedure list?&gt;) (#&lt;procedure list?&gt;)])
+;; =&gt; ([(#&lt;procedure procedure?&gt; <a href="https://standards.scheme.org/r7rs-html5/index.html#list?">#&lt;procedure list?&gt;</a> . #&lt;procedure (cut each list? &lt;&gt;)&gt;) (#&lt;procedure list?&gt;)])
 (procedure-checks-of <a href="https://standards.scheme.org/r7rs-html5/index.html#+">+</a>)
 ;; =&gt; ([<a href="https://standards.scheme.org/r7rs-html5/index.html#number?">#&lt;procedure number?&gt;</a> (#&lt;procedure number?&gt;)])
 (procedure-checks-of <a href="https://standards.scheme.org/r7rs-html5/index.html#truncate/">truncate/</a>)
@@ -217,7 +220,7 @@ and allows peeking behind the implementation scaffolds for types.
        [(#&lt;procedure vector?&gt; #&lt;procedure integer?&gt;) (#&lt;procedure vector?&gt;)]
        [(#&lt;procedure vector?&gt; #&lt;procedure integer?&gt; #&lt;procedure integer?&gt;) (#&lt;procedure vector?&gt;)])
 ;; or, depending on what vector-copy compiles to:
-;; =&gt; ([(#&lt;procedure vector?&gt; . #&lt;procedure integer?&gt;) (#&lt;procedure vector?&gt;)])
+;; =&gt; ([(#&lt;procedure vector?&gt; . #&lt;procedure (cut each integer? &lt;&gt;)&gt;) (#&lt;procedure vector?&gt;)])
 ;; or even:
 ;; =&gt; ([(#&lt;procedure vector?&gt; . #f) (#&lt;procedure vector?&gt;)])
 (procedure-checks-of procedure-checks-of)
@@ -240,7 +243,10 @@ and allows peeking behind the implementation scaffolds for types.
          [[(args ...) #f] #| arg checks only |#]
          [[(args ...) (returns ...)] #| required arglist|#]
          [[(args ... . rest) (returns ...)] #| required+rest arglist|#]
-         [[rest (returns ...)] #| rest-only arglist|#]))
+         [[rest (returns ...)] #| rest-only arglist|#]
+         [[(args ...) returns] #| required arglist + variadic returns|#]
+         [[(args ... . rest) returns] #| required+rest arglist and variadic returns |#]
+         [[rest returns] #| rest-only + variadic returns|#]))
      (procedure-checks-of proc))
 </pre>
 <p>

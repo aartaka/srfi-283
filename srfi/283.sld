@@ -25,7 +25,7 @@
 (define-library (srfi 283)
   (export check-of procedure-checks-of
           type-of procedure-types-of
-          type->check check->sexp)
+          type->check check->sexp type->sexp)
   (import (scheme base))
   (cond-expand
     (chibi

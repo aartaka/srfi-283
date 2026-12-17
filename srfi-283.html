@@ -330,6 +330,14 @@ and allows peeking behind the implementation scaffolds for types.
        [(#&lt;type "String"&gt; #&lt;type "Integer"&gt; #&lt;type "Integer"&gt;) (#&lt;type "String"&gt;)])
 (procedure-types-of procedure-types-of)
 ;; =&gt; ([(#&lt;type "Procedure"&gt;) (#f)])
+
+;; Extended lambda list using Guile syntax
+(procedure-types-of a-really-involved-extended-arglist-procedure)
+;; => ([(#&lt;type "String"&gt; #&lt;type "Procedure"&gt;
+         #:optional #&lt;type "Number"&gt;
+         #:key (d #&lt;type "Integer"&gt;)
+         #:rest #f)
+        (#&lt;type "Integer"&gt;)])
 </pre>
 
 <h4 id=spec--type--value>(srfi 283) type-of obj ⟹ implementation-specific <a href="#spec--type--value">#</a></h4>

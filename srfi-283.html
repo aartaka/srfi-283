@@ -266,6 +266,17 @@ and allows peeking behind the implementation scaffolds for types.
   <code>#f</code> in place of regular argument must mean “unknown type,” not “any type.”
   “Any” is perfectly expressible with <code>(<a href="https://srfi.schemers.org/srfi-235/srfi-235.html#specification:~:text=constantly">constantly</a> #t)</code> check.
 </p>
+<p>
+  An <code>#f</code> rest argument means that arguments after the described positional ones are unknown.
+  It might mean either that:
+</p>
+
+<ul>
+  <li> Rest arguments are untyped;
+  <li> Rest argument are heterogeneous and not describable;
+  <li> Rest argument might be an extended / optional / keyword / other arguments not expressible portably;
+  <li> There are more required (and possibly non-required) arguments but they defy descriptions. Not recommended to use this way, but is technically consistent with this SRFI.
+</ul>
 </div>
 
 <h4 id=spec--check--value>(srfi 283) check-of obj ⟹ procedure | #f <a href="#spec--check--value">#</a></h4>

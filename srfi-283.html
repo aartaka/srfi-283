@@ -179,7 +179,7 @@ and allows peeking behind the implementation scaffolds for types.
    | (&lt;check&gt; ...)             ;; Exact number of return values conforming to provided checks
 
 &lt;check&gt; :
-   #f                          ;; Any value
+   #f                          ;; Unknown value
    | &lt;procedure&gt;               ;; Value conforming to the procedure check, as per SRFI 253
 </pre>
 
@@ -261,6 +261,10 @@ and allows peeking behind the implementation scaffolds for types.
   the argument signature for a variadic-only procedure with unknown variadic type
   and the signature for a procedure with unknown arguments / types are the same—<code>#f</code>.
   This is a corner case that’s too rare, inconsequential, and complicated to be handled in this SRFI.
+</p>
+<p>
+  <code>#f</code> in place of regular argument must mean “unknown type,” not “any type.”
+  “Any” is perfectly expressible with <code>(<a href="https://srfi.schemers.org/srfi-235/srfi-235.html#specification:~:text=constantly">constantly</a> #t)</code>.
 </p>
 </div>
 

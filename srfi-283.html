@@ -395,8 +395,10 @@ and allows peeking behind the implementation scaffolds for types.
 <pre>
 (check-&gt;sexp procedure?)
 ;; =&gt; procedure? ;; Symbol
+
 (check-&gt;sexp (disjoin procedure? integer?))
 ;; =&gt; (disjoin procedure? integer?) ;; S-expression
+
 (check-&gt;sexp some-unknown-or-non-inspectable-check)
 ;; =&gt; #f
 </pre>
@@ -439,6 +441,7 @@ or <a href="https://srfi.schemers.org/srfi-279/srfi-279.html#spec--properties--p
      [else #f])
     =&gt; check-&gt;sexp]
    [else #f]))
+
 ;; Or, using <a href="https://srfi.schemers.org/srfi-2/srfi-2.html">SRFI-2 and-let*</a>
 (define (type-&gt;sexp type)
   (and-let* ([type type]

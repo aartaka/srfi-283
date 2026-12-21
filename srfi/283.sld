@@ -55,6 +55,7 @@
           ((boolean? datum) boolean?)
           ((null? datum) null?)
           ((error-object? datum) error-object?)
+          ((exact-integer? datum) exact-integer?)
           ((integer? datum) integer?)
           ((real? datum) real?)
           ((complex? datum) complex?)

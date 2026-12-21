@@ -38,7 +38,7 @@
     (else
      (begin
        (define (check-of datum)
-         ;; Add environment? and parameter? whenever SRFI 282 is supportedq
+         ;; Add environment? and parameter? whenever SRFI 282 is supported
          (cond
           ((eof-object? datum) eof-object?)
           ((string? datum) string?)
